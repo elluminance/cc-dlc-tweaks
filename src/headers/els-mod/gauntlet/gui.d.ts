@@ -89,7 +89,7 @@ declare global {
                 data: Record<string, never>;
                 gfx: ig.Image;
                 ninepatch: ig.NinePatch;
-                bonusOption?: Optional<el.GauntletController.BonusOption>;
+                bonusOption?: Nullable<el.GauntletController.BonusOption>;
                 buttonState: number;
 
                 icon: ig.Image;
@@ -100,7 +100,7 @@ declare global {
                 upgradeTypeText: sc.TextGui;
                 costText: sc.TextGui;
                 
-                updateInfo(this: this, option?: Optional<el.GauntletController.BonusOption>): void;
+                updateInfo(this: this, option?: Nullable<el.GauntletController.BonusOption>): void;
                 show(this: this): void;
                 hide(this: this): void;
             }

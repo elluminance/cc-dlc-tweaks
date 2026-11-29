@@ -50,6 +50,7 @@ sc.Arena.inject({
     },
 
     onStoragePreLoad(savefile) {
+        //@ts-ignore
         this.parent!(savefile);
 
         sc.Model.notifyObserver(sc.stats, sc.STATS_EVENT.STAT_CHANGED, {key: "varValue"})

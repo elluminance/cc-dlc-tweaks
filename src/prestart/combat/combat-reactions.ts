@@ -11,6 +11,7 @@ let VirusBuffAction = new ig.Action("_EL_VirusBuff_Collab", [
         kind: "COLLAB_ENTITY"
     },{
         entityType: "SELF",
+        entityLabel: "",
         type: "SET_COLLAB_ENTITY"
     },{
         value: 1.5,

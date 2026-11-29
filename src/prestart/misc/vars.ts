@@ -22,7 +22,7 @@ sc.StatsModel.inject({
 
     onVarsChanged() {
         this.parent?.();
-
+        sc.StatsModel
         sc.Model.notifyObserver(this, sc.STATS_EVENT.STAT_CHANGED, {key: "varValue"})
     },
 })

@@ -118,7 +118,7 @@ el.GAUNTLET_STEP.SPAWN_ENTITIES = el.GauntletStepBase.extend({
 
             Vec3.add(vec3_temp, entity.offPos || {x: 0, y: 0, z: 0});
 
-            ig.game.spawnEntity(entity.type, vec3_temp.x, vec3_temp.y, vec3_temp.z, entity.settings)
+            ig.game.spawnEntity(entity.type as keyof typeof ig.ENTITY, vec3_temp.x, vec3_temp.y, vec3_temp.z, entity.settings)
         }
     }
 })

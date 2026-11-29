@@ -89,7 +89,7 @@ el.GAUNTLET_DEFAULT_PARTY_ICONS = {
 function compileSteps(steps: el.GauntletStepBase.Settings[], cup: el.GauntletCup): [el.GauntletStep[], number] {
     let numRounds = 0;
     let roundSteps = [];
-    let prevStep: Optional<el.GauntletStep> = undefined;
+    let prevStep: Nullable<el.GauntletStep> = null;
     for(const settings of steps) {
         //@ts-expect-error does not like me calling this
         let step: el.GauntletStep = new el.GAUNTLET_STEP[settings.type](settings);
@@ -198,7 +198,7 @@ el.GauntletCup = ig.JsonLoadable.extend({
                 }
             }
 
-            let effect: Optional<ig.EffectHandle>;
+            let effect: Nullable<ig.EffectHandle> = null;
             if(type.effect) {
                 effect = new ig.EffectHandle(type.effect);
             }
@@ -211,7 +211,7 @@ el.GauntletCup = ig.JsonLoadable.extend({
                 pointMultiplier: type.pointMultiplier || 1,
 
                 buff: statChange,
-                effect,
+                effect: effect,
             }
         }
 
@@ -409,7 +409,7 @@ el.GauntletController = ig.GameAddon.extend({
             combatRankProgress: 0,
             combatRankTimer: 0,
         
-            playerStatOverride: undefined,
+            playerStatOverride: null,
             levelDiff: 0,
             selectedBonuses: {},
             partySelected: 0,
@@ -467,13 +467,10 @@ el.GauntletController = ig.GameAddon.extend({
             this.scoreGui.remove();
             ig.gui.freeEventGui(this.scoreGui);
         }
-        this.roundGui = ig.gui.createEventGui("round", "ScoreHud", {
+        this.roundGui = ig.gui.createEventGui("round", "CounterHud", {
             taskTitle: ig.lang.get("sc.gui.el-gauntlet.round"),
-            maxValue: 999999999,
-            time: 0.2,
-            useDots: true,
+            maxCount: 999999999,
             variable: "gauntlet.round",
-            cutsceneOkay: true
         });
         ig.gui.spawnEventGui(this.roundGui!);
 
@@ -555,7 +552,7 @@ el.GauntletController = ig.GameAddon.extend({
 
         entity.el_gauntletEnemyInfo = enemyType;
         if(buff) {
-            entity.params.addBuff(buff);
+            entity.params?.addBuff(buff);
         }
         if(effect) {
             effect.spawnOnTarget(entity, {
@@ -617,8 +614,8 @@ el.GauntletController = ig.GameAddon.extend({
     onEnemyDamage(combatant, damageResult) {
         if(!this.active) return;
 
-        let damageVal = Math.min(combatant.params.currentHp, damageResult.damage);
-        let rankVal = damageVal / combatant.params.getStat('hp');
+        let damageVal = Math.min(combatant.params!.currentHp, damageResult.damage);
+        let rankVal = damageVal / combatant.params!.getStat('hp');
         rankVal *= 10;
         rankVal *= damageResult.defensiveFactor;
         if (this.addRank(rankVal)) {

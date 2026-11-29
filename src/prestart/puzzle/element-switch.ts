@@ -1,4 +1,4 @@
-const SWITCH_ANIMATION_SUBSHEET: ig.AnimationSheet.SheetData[] = []
+const SWITCH_ANIMATION_SUBSHEET: (ig.AnimationSheet.Sub & {name: string})[] = []
 const elementIndexPairs: [string, number][] = [["heat", 0], ["cold", 4], ["shock", 8], ["wave", 12], ["neutral", 16]];
 for(const [element, index] of elementIndexPairs) {
     SWITCH_ANIMATION_SUBSHEET.push({
@@ -76,14 +76,14 @@ ig.ENTITY.EL_ElementSwitch = ig.AnimatedEntity.extend({
         this.setCurrentAnim(`${elementIndexToName(this.currentElement)}On`);
     },
     ballHit(ball) {
-        if(ball?.attackInfo.hasHint("NO_PUZZLE")) {
+        if(ball?.attackInfo!.hasHint("NO_PUZZLE")) {
             return false;
         }
         sc.combat.showHitEffect(this,
             ball.getHitCenter(this),
             sc.ATTACK_TYPE.MEDIUM,
             ball.getElement(),
-            false, false, true
+            sc.SHIELD_RESULT.NONE, false, true
         );
         let newElement = ball.getElement();
         ig.SoundHelper.playAtEntity(this.sounds.hit, this);

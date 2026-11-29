@@ -6,7 +6,8 @@ ig.ENTITY.ElementPole.inject({
 
         if(parent && ball.el_prism.rootEntity) {
             for(const child of ball.el_prism.rootEntity.el_prism.children) {
-                child.destroy();
+                //@ts-ignore
+                child.destroy?.();
             }
         }
         return parent;

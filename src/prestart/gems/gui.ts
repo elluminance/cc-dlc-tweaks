@@ -40,7 +40,6 @@ el.GemButton = sc.ButtonGui.extend({
         this.costNumber.setNumber(el.gemDatabase.getGemCost(gem));
         this.costNumber.setAlign(ig.GUI_ALIGN.X_RIGHT, ig.GUI_ALIGN.Y_TOP);
         this.costNumber.setPos(6, 7);
-
         if (this.showCost) {
             this.bgGui.hook.size.x -= 26;
             this.addChildGui(this.costNumber);
@@ -173,6 +172,7 @@ el.GemSelectorGui = ig.GuiElementBase.extend({
             let gem = {gemRoot: this.currentGemRoot, level: +level};
 
             let button = new el.GemButton(gem, true);
+            //@ts-ignore
             this.buttonGroup.addFocusGui(button);
 
             let equipped = el.gemDatabase.equippedGems.find(equipped => equipped.gemRoot === this.currentGemRoot);

@@ -186,7 +186,7 @@ sc.CombatParams.inject({
 
     getDamage(attackInfo, damageFactorMod, combatant, shieldResult, hitIgnore) {
         let combatantRoot = combatant.getCombatantRoot(),
-            combatantParams = combatantRoot.params,
+            combatantParams = combatantRoot.params!,
             critFactor_old = attackInfo.critFactor;
         if (!ig.perf.skipDmgModifiers) attackInfo.critFactor *= (1 + combatantParams.getModifier("EL_CRIT_BOOST"));
         const damageResult = this.parent(attackInfo, damageFactorMod, combatant, shieldResult, hitIgnore);
@@ -318,7 +318,7 @@ ig.ENTITY.Player.inject({
 
 // why write 5 functions when 1 function can do the trick? :)
 sc.DAMAGE_MODIFIER_FUNCS.EL_ELEMENT_BOOST = (attackInfo, damageFactor, combatantRoot, shieldResult, hitIgnore, params) => {
-    damageFactor *= 1 + combatantRoot.params.getModifier(`EL_${numberToElementName(attackInfo.element)!}_BOOST`)
+    damageFactor *= 1 + combatantRoot.params!.getModifier(`EL_${numberToElementName(attackInfo.element)!}_BOOST`)
 
     return { attackInfo, damageFactor, applyDamageCallback: null }
 }

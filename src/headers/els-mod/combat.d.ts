@@ -25,9 +25,7 @@ declare global {
             interface TARGET_HAS_BUFF_CONSTRUCTOR extends ImpactClass<TARGET_HAS_BUFF> {
                 new (settings: TARGET_HAS_BUFF.Settings): TARGET_HAS_BUFF;
             }
-        }
-        interface COMBAT_CONDITION {
-            TARGET_HAS_BUFF: COMBAT_CONDITION.TARGET_HAS_BUFF_CONSTRUCTOR;
+            let TARGET_HAS_BUFF: TARGET_HAS_BUFF_CONSTRUCTOR;
         }
     }
 }

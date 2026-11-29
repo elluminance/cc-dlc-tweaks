@@ -42,7 +42,7 @@ declare global {
 
 
             interface SupportsOverride {
-                statOverride?: Optional<el.StatOverride>;
+                statOverride?: Nullable<el.StatOverride>;
     
                 //el_enableStatOverride(this: this, active: boolean): void;
                 el_updateStatOverride(this: this): void;

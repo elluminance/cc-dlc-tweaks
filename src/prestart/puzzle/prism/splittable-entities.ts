@@ -46,15 +46,15 @@ ig.ENTITY.Ball.inject({
         return ElementToColor(this.getElement());
     },
     prismSpawnFunc(prism, pos, vel) {
-        let combatantRoot = this.getCombatantRoot() as sc.PlayerBaseEntity;
+        let combatantRoot = this.getCombatantRoot() as ig.ENTITY.Player;
         return sc.PlayerConfig.getElementBall(
             combatantRoot,
             this.getElement(),
-            this.attackInfo.hasHint("CHARGED")
+            this.attackInfo!.hasHint("CHARGED")
         ).spawn(pos.x, pos.y, pos.z, combatantRoot, vel) as ig.ENTITY.Ball;
     },
     onPrismSpawn(prism, root) {
-        this.attackInfo = ig.copy(root.attackInfo);
+        this.attackInfo = ig.copy(root.attackInfo)!;
         this.attackInfo.damageFactor *= 0.75;
         this.attackInfo.spFactor *= 0.5;
         this.attackInfo.statusInflict *= 0.75;
@@ -126,7 +126,7 @@ sc.BombEntity.inject({
     onPrismSpawn(prism, root) {
         //this.panel = root.panel;
         this.noHeatFocus = root.noHeatFocus;
-        this.enterHeatMode(this.coll.vel, root.combatant);
+        this.enterHeatMode(this.coll.vel, root.combatant!);
         this.timer = root.timer;
     },
 })

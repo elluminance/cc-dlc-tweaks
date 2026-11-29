@@ -11,13 +11,16 @@ sc.COMBAT_CONDITION.TARGET_HAS_BUFF = ig.Class.extend({
 
     check(entity) {
         let target = entity.getTarget() as ig.ENTITY.Combatant;
-        let count = 0;
-        if (this.buffName) {
-            count = target.params.buffs.reduce<number>((value, statChange) => value += (statChange instanceof sc.ActionBuff && statChange.name === this.buffName) ? 1 : 0, 0);
-        } else {
-            count = target.params.buffs.length;
+        let count: number | undefined = 0;
+        if(target) {
+            if (this.buffName) {
+                count = target.params?.buffs.reduce<number>((value, statChange) => value += (statChange instanceof sc.ActionBuff && statChange.name === this.buffName) ? 1 : 0, 0);
+            } else {
+                count = target.params?.buffs.length;
+            }
         }
-        console.log("count: ", count, " min: ", this.min, " max: ", this.max);
+        if(!count) count = 0;
+        
         return this.min <= count && count <= this.max;
     }
 })

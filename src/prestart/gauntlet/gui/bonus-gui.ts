@@ -19,7 +19,7 @@ el.GauntletLevelUpGui = sc.ModalButtonInteract.extend({
             offset += button.hook.size.y + 4;
 
             this.bonusChoices.push(button);
-            this.buttongroup.addFocusGui(button);
+            this.buttongroup.addFocusGui(button, 0, 0);
             this.content.addChildGui(button);
         }
 

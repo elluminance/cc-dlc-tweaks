@@ -99,7 +99,7 @@ ig.ACTION_STEP.ADD_ACTION_BUFF.inject({
 
         let targetEntity = this.target(target as ig.ENTITY.Combatant);
         if (targetEntity) {
-            let buff = targetEntity.params.buffs.last() as sc.ActionBuff;
+            let buff = targetEntity.params!.buffs.last() as sc.ActionBuff;
             if (this.timer) {
                 buff.timer = buff.time = this.timer;
                 buff.hasTimer = true;

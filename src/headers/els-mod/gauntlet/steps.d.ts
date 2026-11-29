@@ -3,21 +3,24 @@ export {};
 declare global {
     namespace ig.EVENT_STEP {
         namespace START_EL_GAUNTLET {
-            interface Constructor extends ImpactClass<START_EL_GAUNTLET> {}
+            interface Settings {}
         }
         interface START_EL_GAUNTLET extends ig.EventStepBase {}
-        let START_EL_GAUNTLET: START_EL_GAUNTLET.Constructor;
+        interface START_EL_GAUNTLET_CONSTRUCTOR extends ImpactClass<START_EL_GAUNTLET> {
+            new (): START_EL_GAUNTLET;
+        }
+        let START_EL_GAUNTLET: START_EL_GAUNTLET_CONSTRUCTOR;
 
         namespace SHOW_GAUNTLET_LEVEL_UP {
-            interface Constructor extends ImpactClass<SHOW_GAUNTLET_LEVEL_UP> {
-                new (): SHOW_GAUNTLET_LEVEL_UP;
-            }
-            interface Settings extends ig.EventStepBase.Settings {}
+            interface Settings {}
         }
         interface SHOW_GAUNTLET_LEVEL_UP extends ig.EventStepBase {
             levelGui: el.GauntletBonusGui;
         }
-        let SHOW_GAUNTLET_LEVEL_UP: SHOW_GAUNTLET_LEVEL_UP.Constructor;
+        interface SHOW_GAUNTLET_LEVEL_UP_CONSTRUCTOR extends ImpactClass<SHOW_GAUNTLET_LEVEL_UP> {
+            new (settings: SHOW_GAUNTLET_LEVEL_UP.Settings): SHOW_GAUNTLET_LEVEL_UP;
+        }
+        let SHOW_GAUNTLET_LEVEL_UP: SHOW_GAUNTLET_LEVEL_UP_CONSTRUCTOR;
     }
 
     namespace el {
@@ -168,7 +171,7 @@ declare global {
 
             interface EntityEntry {
                 name: string;
-                killEffect: Optional<ig.EffectHandle>;
+                killEffect: Nullable<ig.EffectHandle>;
             }
 
             interface Settings extends GauntletStepBase.Settings {

@@ -14,10 +14,10 @@ declare global {
             interface SplittablePrismData<T extends ig.Entity> {
                 timer: number;
                 lastPrism: ig.ENTITY.EL_Prism;
-                rootEntity: Optional<T>;
+                rootEntity: Nullable<T>;
                 children: T[];
 
-                directRoot: Optional<T>;
+                directRoot: Nullable<T>;
                 directChildren: ig.Entity[];
             }
 
@@ -48,7 +48,7 @@ declare global {
             
             active: boolean;
             forceHidePrism: boolean;
-            lightHandle: Optional<ig.LightHandle>;
+            lightHandle: Nullable<ig.LightHandle>;
 
             _splitEntity<E extends ig.Entity>(
                 this: this,
@@ -64,10 +64,10 @@ declare global {
         let EL_Prism: EL_PrismConstructor;
 
         interface WavePushPullBlock {
-            ballAttached?: Optional<ig.ENTITY.Ball>;
+            ballAttached?: Nullable<ig.BallLike>;
             lastTeleportPos: Vec3;
 
-            el_lastSplitBlock?: Optional<el.WavePushPullBlockPrismCopy>; 
+            el_lastSplitBlock?: Nullable<el.WavePushPullBlockPrismCopy>; 
         }
 
         interface Ball extends EL_Prism.Splittable<Ball> {}
@@ -117,7 +117,7 @@ declare global {
             }
         }
         interface WavePushPullBlockPrismCopy extends ig.ENTITY.PushPullBlock {
-            effects: Record<string, ig.EffectSheet>;
+            effects: ig.ENTITY.WavePushPullBlock.effects & Record<string, ig.EffectSheet>;
 
             disappear(this: this): void;
         }

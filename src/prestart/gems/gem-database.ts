@@ -73,6 +73,11 @@ el.GemDatabase = ig.Class.extend({
                 }
             }
 
+            // let shortDesc: Optional<string> = gemT;
+            
+            
+            let shortDesc = (gemType.shortDesc && ig.LangLabel.getText(gemType.shortDesc)) ?? undefined;
+
             this.gemRoots[key] = {
                 stat: gemType.stat,
                 gemColor: el.GEM_COLORS[gemType.gemColor] ?? el.GEM_COLORS.DEFAULT,
@@ -81,7 +86,7 @@ el.GemDatabase = ig.Class.extend({
                 levels,
                 langLabel: gemType.langLabel,
                 statLangLabel: gemType.statLangLabel,
-                shortDesc: gemType.shortDesc && ig.currentLang in gemType.shortDesc ? ig.LangLabel.getText(gemType.shortDesc) : undefined,
+                shortDesc,
                 icon
             }
         }
@@ -173,6 +178,7 @@ el.GemDatabase = ig.Class.extend({
 
         let workingString = withIcon ? this.gemColorToIcon(gemRoot.gemColor) : "";
 
+        //@ts-ignore
         if (gemRoot.langLabel && ig.currentLang in gemRoot.langLabel) {
             workingString += ig.LangLabel.getText(gemRoot.langLabel);
         } else if (!gemRoot.stat) {

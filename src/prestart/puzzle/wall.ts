@@ -41,7 +41,7 @@ ig.ENTITY.WallBlocker.inject({
     ballHit(entity) {
         let ball = entity as ig.ENTITY.Ball;
         if(this.ballDestroyer && ball.isBall) {
-            sc.combat.showHitEffect(this, ball.getHitCenter(this), sc.ATTACK_TYPE.NONE, ball.getElement(), false, false, false);
+            sc.combat.showHitEffect(this, ball.getHitCenter(this), sc.ATTACK_TYPE.NONE, ball.getElement(), sc.SHIELD_RESULT.NONE, false, false);
             this.el_glowTimer = GLOW_TIME;
             return true;
         }

@@ -44,7 +44,7 @@ declare global {
                 roundEnemiesDefeated: number;
                 roundEnemiesGoal: number;
                 gauntletStarted: boolean;
-                cameraTarget?: Optional<string>;
+                cameraTarget?: Nullable<string>;
 
                 inventory: Record<sc.ItemID, number>;
 
@@ -53,7 +53,7 @@ declare global {
                 curXp: number;
                 curLevel: number;
 
-                playerStatOverride: Optional<el.StatOverride>;
+                playerStatOverride: Nullable<el.StatOverride>;
                 
                 combatRankLevel: number;
                 combatRankProgress: number;
@@ -265,7 +265,7 @@ declare global {
                 enemyInfo: sc.EnemyInfo;
                 xp: number;
                 buff: sc.StatChange;
-                effect?: Optional<ig.EffectHandle>;
+                effect?: Nullable<ig.EffectHandle>;
                 levelOffset: number;
                 pointMultiplier: number
             }
@@ -294,7 +294,7 @@ declare global {
                 name: ig.LangLabel.Data;
                 description: ig.LangLabel.Data;
                 condition?: string;
-                cameraTarget?: Optional<string>;
+                cameraTarget?: Nullable<string>;
 
                 map: string;
                 marker?: string;
@@ -329,7 +329,7 @@ declare global {
             functions: Record<string, GauntletFunction>
             playerStats: StatOverride.OverrideEntry;
             statIncrease: GauntletCup.StatIncrease;
-            cameraTarget?: Optional<string>;
+            cameraTarget?: Nullable<string>;
 
             bonusOptions: Record<string, GauntletController.BonusOption>;
 
